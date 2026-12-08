@@ -25,13 +25,7 @@ $('start').onclick = async () => {
   $('start').disabled = true;
   const capture = video => navigator.mediaDevices.getUserMedia({audio: false, video});
   try {
-    let camera;
-    try {
-      camera = await capture({facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 120}});
-    } catch (error) {
-      if (session !== token || error.name !== 'OverconstrainedError') throw error;
-      camera = await capture(true);
-    }
+    const camera = await capture({facingMode: {ideal: 'environment'}});
     if (session !== token) {
       camera.getTracks().forEach(track => track.stop());
       return;
